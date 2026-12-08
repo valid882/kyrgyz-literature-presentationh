@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b10">
+<title>Голоса Кыргызстана — Айтматов и Осмонов</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap');
+:root{--bg:#090b10;--gold:#d6b77a;--cream:#f3eee4;--muted:#b8b2a7;--line:rgba(243,238,228,.18)}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--cream);font-family:Manrope,Arial,sans-serif}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at 75% 20%,rgba(167,119,58,.13),transparent 42%),linear-gradient(120deg,#090b10 10%,#11151b 55%,#090b10);z-index:0}
+.deck{position:relative;width:100%;height:100%;z-index:1}
+.slide{position:absolute;inset:0;display:flex;align-items:center;padding:7.5vh 9vw 9vh;opacity:0;visibility:hidden;transform:translateY(24px) scale(.985);transition:opacity .8s ease,transform 1s cubic-bezier(.2,.7,.2,1),visibility .8s;overflow:hidden}
+.slide.active{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
+.slide:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,9,13,.96) 0%,rgba(7,9,13,.78) 48%,rgba(7,9,13,.28) 100%);z-index:-1}
+.bg{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center;transform:scale(1.04);transition:transform 8s ease}
+.active .bg{transform:scale(1.12)}
+.bg.mountains{background-image:url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2200&q=85')}
+.bg.lake{background-image:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2200&q=85')}
+.bg.night{background-image:url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=2200&q=85')}
+.bg.book{background-image:url('https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=2200&q=85')}
+.bg.paper{background-image:url('https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=2200&q=85')}
+.content{position:relative;max-width:790px;z-index:2;animation:rise 1s both}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.kicker{display:flex;align-items:center;gap:13px;color:var(--gold);font-size:11px;letter-spacing:.28em;text-transform:uppercase;margin-bottom:25px}
+.kicker:before{content:"";width:36px;height:1px;background:var(--gold)}
+h1,h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;line-height:.98;margin:0 0 25px;letter-spacing:-.025em}
+h1{font-size:clamp(58px,9vw,124px);max-width:900px}
+h2{font-size:clamp(45px,6.4vw,82px);max-width:850px}
+h1 em,h2 em{font-style:normal;color:var(--gold)}
+.lead{font-size:clamp(16px,1.6vw,21px);line-height:1.7;color:#e0dbd1;max-width:610px;font-weight:300}
+.small{font-size:13px;line-height:1.7;color:var(--muted);max-width:520px}
+.rule{width:72px;height:1px;background:var(--gold);margin:28px 0}
+.quote{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(25px,3.2vw,42px);line-height:1.2;color:#f0e5d0;max-width:650px}
+.quote:before{content:"“";color:var(--gold);font-size:1.7em;line-height:0;vertical-align:-.25em;margin-right:8px}
+.two-col{display:grid;grid-template-columns:1.05fr .95fr;gap:7vw;align-items:center;width:100%;max-width:1100px}
+.side-card{border-left:1px solid rgba(214,183,122,.65);padding:10px 0 10px 28px;max-width:350px}
+.side-card strong{display:block;color:var(--gold);font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:12px}
+.side-card p{margin:0;color:#d1cbc0;line-height:1.7;font-size:14px}
+.name-line{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-top:28px}
+.points{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.pill{border:1px solid var(--line);padding:9px 14px;border-radius:99px;font-size:11px;letter-spacing:.08em;color:#d8d1c5}
+.bottom{position:absolute;left:9vw;right:9vw;bottom:28px;display:flex;align-items:center;justify-content:space-between;z-index:5;color:#a9a398;font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+.progress{height:2px;background:rgba(255,255,255,.15);width:min(24vw,260px);margin-left:15px;overflow:hidden}
+.progress span{display:block;height:100%;background:var(--gold);width:10%;transition:width .5s}
+.controls{position:absolute;right:9vw;bottom:62px;display:flex;gap:9px;z-index:10}
+button{border:1px solid rgba(243,238,228,.3);background:rgba(9,11,16,.38);color:var(--cream);width:43px;height:43px;border-radius:50%;cursor:pointer;font-size:17px;backdrop-filter:blur(8px);transition:.25s}
+button:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+.notes-btn{width:auto;border-radius:30px;padding:0 16px;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.notes{position:absolute;right:9vw;bottom:118px;width:min(440px,82vw);max-height:48vh;overflow:auto;padding:22px 24px;background:rgba(11,14,19,.94);border:1px solid rgba(214,183,122,.45);backdrop-filter:blur(18px);z-index:20;opacity:0;visibility:hidden;transform:translateY(10px);transition:.3s}
+.notes.open{opacity:1;visibility:visible;transform:translateY(0)}
+.notes h3{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:500;color:var(--gold);margin:0 0 12px}
+.notes p{font-size:13px;line-height:1.7;color:#e1dbd0;margin:0}
+.counter{color:var(--gold)}
+.center{text-align:center;margin:auto}
+.center .content{margin:auto}
+.center .lead{margin:auto}
+.center .rule{margin:28px auto}
+.end-mark{font-family:'Cormorant Garamond',serif;color:var(--gold);font-size:22px;letter-spacing:.2em;margin-top:35px}
+@media(max-width:700px){
+.slide{padding:9vh 7vw 12vh;align-items:center}
+.slide:after{background:linear-gradient(90deg,rgba(7,9,13,.92),rgba(7,9,13,.62))}
+h1{font-size:clamp(54px,15vw,82px)}h2{font-size:clamp(43px,12vw,62px)}
+.two-col{grid-template-columns:1fr;gap:28px}
+.side-card{max-width:500px;padding-left:18px}
+.lead{font-size:15px;line-height:1.65}
+.bottom{left:7vw;right:7vw;bottom:20px}
+.controls{right:7vw;bottom:58px}
+.notes{right:7vw;bottom:112px}
+.progress{width:18vw}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main class="deck" id="deck">
+<section class="slide active">
+ <div class="bg mountains"></div><div class="content">
+  <div class="kicker">Литература Кыргызстана</div>
+  <h1>Два голоса.<br><em>Одна</em> эпоха.</h1>
+  <p class="lead">Чынгыз Айтматов и Алыкул Осмонов — писатели, которые по-разному рассказали о человеке, родине и времени.</p>
+  <div class="rule"></div><p class="small">Литературный портрет двух великих авторов Кыргызстана</p>
+ </div>
+</section>
+<section class="slide">
+ <div class="bg lake"></div><div class="content two-col">
+  <div><div class="kicker">01 / Чынгыз Айтматов</div><h2>Писатель,<br>который <em>услышал</em><br>человека</h2><p class="lead">Его произведения соединяют кыргызскую культуру, мировую литературу и вечные вопросы человеческой жизни.</p></div>
+  <div class="side-card"><strong>Главные темы</strong><p>Память и совесть<br>Любовь и ответственность<br>Человек и природа<br>Традиции и перемены</p></div>
+ </div>
+</section>
+<section class="slide">
+ <div class="bg mountains"></div><div class="content">
+  <div class="kicker">02 / Путь</div><h2>От родного аула<br>к <em>мировой</em> сцене</h2>
+  <p class="lead">Чынгыз Айтматов родился в 1928 году в Шекере. Он вырос в Кыргызстане, а его книги стали известны читателям во многих странах.</p>
+  <div class="points"><span class="pill">1928 — 2008</span><span class="pill">Проза</span><span class="pill">Мировое признание</span></div>
+ </div>
+</section>
+<section class="slide">
+ <div class="bg book"></div><div class="content two-col">
+  <div><div class="kicker">03 / Произведения</div><h2>Истории,<br>которые <em>остаются</em></h2><p class="lead">Айтматов писал о судьбах обычных людей, но через их истории раскрывал большие нравственные вопросы.</p></div>
+  <div class="side-card"><strong>Известные произведения</strong><p>«Джамиля»<br>«Первый учитель»<br>«Материнское поле»<br>«Белый пароход»<br>«И дольше века длится день»</p></div>
+ </div>
+</section>
+<section class="slide">
+ <div class="bg night"></div><div class="content">
+  <div class="kicker">04 / Наследие</div><h2>Память — это<br>тоже <em>ответственность</em></h2>
+  <p class="quote">В книгах Айтматова прошлое не исчезает: оно продолжает влиять на поступки и выбор человека.</p>
+  <div class="rule"></div><p class="small">Его произведения переведены на многие языки и продолжают изучаться во всём мире.</p>
+ </div>
+</section>
+<section class="slide">
+ <div class="bg paper"></div><div class="content">
+  <div class="kicker">02 / Алыкул Осмонов</div><h2>Поэт,<br>который <em>говорил</em><br>сердцем</h2>
+  <p class="lead">Алыкул Осмонов — один из крупнейших кыргызских поэтов. Его лирика наполнена любовью к жизни, родине и человеку.</p>
+  <div class="name-line">1915 — 1950 · Поэзия и переводы</div>
+ </div>
+</section>
+<section class="slide">
+ <div class="bg lake"></div><div class="content two-col">
+  <div><div class="kicker">05 / Поэтический мир</div><h2>Чувства,<br>ставшие <em>словами</em></h2><p class="lead">В стихах Осмонова личные переживания становятся близкими каждому читателю.</p></div>
+  <div class="side-card"><strong>Темы его поэзии</strong><p>Родина и родная земля<br>Любовь и дружба<br>Красота природы<br>Жизнь, время и судьба</p></div>
+ </div>
+</section>
+<section class="slide">
+ <div class="bg book"></div><div class="content">
+  <div class="kicker">06 / Творчество</div><h2>Не только<br>поэт, но и <em>переводчик</em></h2>
+  <p class="lead">Осмонов обогащал кыргызскую литературу, переводя произведения мировой классики. Благодаря его труду читатели знакомились с поэзией других народов.</p>
+  <div class="points"><span class="pill">Поэзия</span><span class="pill">Переводы</span><span class="pill">Литературное наследие</span></div>
+ </div>
+</section>
+<section class="slide">
+ <div class="bg night"></div><div class="content two-col">
+  <div><div class="kicker">07 / Значение</div><h2>Голос,<br>который <em>не стихает</em></h2><p class="lead">Несмотря на короткую жизнь, Осмонов оставил глубокий след в кыргызской культуре.</p></div>
+  <div class="side-card"><strong>Почему его помнят</strong><p>Искренность чувств<br>Музыкальность языка<br>Любовь к родине<br>Влияние на поколения поэтов</p></div>
+ </div>
+</section>
+<section class="slide">
+ <div class="bg mountains"></div><div class="content">
+  <div class="kicker">Вместе в истории</div><h2>Два жанра.<br>Одна <em>любовь</em><br>к родине.</h2>
+  <p class="lead">Айтматов раскрывал судьбы людей через прозу, Осмонов — через поэзию. Оба сделали кыргызское слово частью большой мировой культуры.</p>
+ </div>
+</section>
+<section class="slide center">
+ <div class="bg night"></div><div class="content">
+  <div class="kicker" style="justify-content:center">Заключение</div>
+  <h2>Пока звучит<br><em>слово</em> — живёт память.</h2>
+  <p class="lead">Творчество Айтматова и Осмонова напоминает нам о ценности человека, родной земли и духовного наследия.</p>
+  <div class="rule"></div><p class="small">Спасибо за внимание</p><div class="end-mark">КЫРГЫЗСТАН · ЛИТЕРАТУРА</div>
+ </div>
+</section>
+<div class="bottom"><div style="display:flex;align-items:center">Голоса Кыргызстана <div class="progress"><span id="bar"></span></div></div><div><span class="counter" id="count">01</span> / 10</div></div>
+<div class="controls">
+ <button aria-label="Предыдущий слайд" id="prev">←</button>
+ <button aria-label="Следующий слайд" id="next">→</button>
+ <button class="notes-btn" id="notesToggle">Речь</button>
+ <button aria-label="Полный экран" id="full">⛶</button>
+</div>
+<aside class="notes" id="notes"><h3 id="speaker">Выступающий 1</h3><p id="speech">Здравствуйте! Сегодня мы расскажем о двух выдающихся представителях кыргызской литературы — Чынгызе Айтматове и Алыкуле Осмонове.</p></aside>
+</main>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const speeches=[
+["Выступающий 1 · Слайд 1","Здравствуйте! Сегодня мы расскажем о двух выдающихся представителях кыргызской литературы — Чынгызе Айтматове и Алыкуле Осмонове. Их творчество отличается, но обоих объединяет любовь к человеку и родной земле."],
+["Выступающий 1 · Слайд 2","Чынгыз Айтматов — писатель, чьи произведения известны далеко за пределами Кыргызстана. Он поднимал важные вопросы: что такое совесть, почему нужно беречь память и как человек связан с природой и традициями."],
+["Выступающий 1 · Слайд 3","Айтматов родился в 1928 году в селе Шекер. Он вырос в Кыргызстане, а позже стал одним из самых известных писателей страны. Его произведения переводили на разные языки, поэтому их читали люди во всём мире."],
+["Выступающий 1 · Слайд 4","Среди известных произведений Айтматова — «Джамиля», «Первый учитель», «Материнское поле», «Белый пароход» и «И дольше века длится день». В этих книгах он рассказывает о судьбах людей и нравственном выборе."],
+["Выступающий 1 · Слайд 5","Главная сила произведений Айтматова — в их смысле. Он напоминает, что человек не должен забывать свои корни, историю и ответственность за собственные поступки. Его книги остаются актуальными и сегодня."],
+["Выступающий 2 · Слайд 6","Теперь поговорим об Алыкуле Осмонове. Он родился в 1915 году и стал одним из самых значимых кыргызских поэтов. Его стихи отличаются искренностью, музыкальностью и глубокими чувствами."],
+["Выступающий 2 · Слайд 7","В поэзии Осмонова часто встречаются темы родины, любви, природы, дружбы и человеческой судьбы. Он умел говорить о простых чувствах так, что они становились понятными и близкими многим людям."],
+["Выступающий 2 · Слайд 8","Осмонов занимался не только собственным творчеством, но и переводами. Он помогал знакомить кыргызских читателей с мировой литературой и тем самым расширял возможности родного языка."],
+["Выступающий 2 · Слайд 9","Алыкул Осмонов прожил недолгую жизнь — он умер в 1950 году. Но его стихи продолжают читать и изучать. Его искренний голос стал важной частью культурного наследия Кыргызстана."],
+["Вместе · Слайд 10","Айтматов и Осмонов работали в разных жанрах: один прославился прозой, другой — поэзией. Но оба внесли огромный вклад в кыргызскую культуру. Их произведения помогают помнить историю, ценить родину и лучше понимать человека. Спасибо за внимание!"]
+];
+let current=0;
+const notes=document.getElementById('notes');
+function show(n){
+ current=(n+slides.length)%slides.length;
+ slides.forEach((s,i)=>s.classList.toggle('active',i===current));
+ document.getElementById('count').textContent=String(current+1).padStart(2,'0');
+ document.getElementById('bar').style.width=((current+1)/slides.length*100)+'%';
+ document.getElementById('speaker').textContent=speeches[current][0];
+ document.getElementById('speech').textContent=speeches[current][1];
+ notes.classList.remove('open');
+}
+document.getElementById('next').addEventListener('click',()=>show(current+1));
+document.getElementById('prev').addEventListener('click',()=>show(current-1));
+document.getElementById('notesToggle').addEventListener('click',()=>notes.classList.toggle('open'));
+document.getElementById('full').addEventListener('click',()=>{if(!document.fullscreenElement){document.documentElement.requestFullscreen?.()}else{document.exitFullscreen?.()}});
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();show(current+1)}if(e.key==='ArrowLeft'){show(current-1)}if(e.key==='Escape'){notes.classList.remove('open')}});
+let startX=0;
+document.getElementById('deck').addEventListener('touchstart',e=>{startX=e.changedTouches[0].clientX},{passive:true});
+document.getElementById('deck').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>55)show(current+(dx<0?1:-1))},{passive:true});
+show(0);
+</script>
+</body>
+</html>
